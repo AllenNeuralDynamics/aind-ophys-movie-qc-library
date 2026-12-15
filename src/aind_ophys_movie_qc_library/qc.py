@@ -5,9 +5,9 @@ Metric-producing functions *return* metrics and :func:`collect_metrics`
 accumulates them, so ``job.run`` writes exactly one ``quality_control.json``
 per plane (the collector pattern).
 
-Grouping is carried by every metric's ``evaluation`` tag, matching
-``QualityControl.default_grouping = ["evaluation"]``, and its ``type`` tag
-follows from the group: the photon and event detection statistics are
+Grouping is carried by every metric's ``type`` and ``evaluation`` tags, matching
+``QualityControl.default_grouping = ["type", "evaluation"]``. The ``type`` tag
+follows from the evaluation group: the photon and event detection statistics are
 informational, every other group is operational QC. Statuses are
 auto-computed from the measured values, so
 ``aind_pophys_metadata.quality_control.pending_qc_status`` (which hardcodes
