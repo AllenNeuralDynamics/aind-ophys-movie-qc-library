@@ -65,7 +65,7 @@ class TestMetricSharedContract(unittest.TestCase):
         )
 
     def test_every_metric_carries_evaluation_and_type_tags(self) -> None:
-        """default_grouping is ["evaluation"], so the tag must be present."""
+        """default_grouping is ["type", "evaluation"], so both tags must be present."""
         for metric in self.metrics:
             with self.subTest(metric=metric.name):
                 self.assertIn("evaluation", metric.tags)
@@ -315,7 +315,7 @@ class TestQualityControlDocument(unittest.TestCase):
         """The shared standard grouping is applied."""
         document = self._document()
         self.assertIsInstance(document, QualityControl)
-        self.assertEqual(document.default_grouping, ["evaluation"])
+        self.assertEqual(document.default_grouping, ["type", "evaluation"])
 
     def test_status_derives_without_error(self) -> None:
         """An empty status_history anywhere would break this derivation."""
